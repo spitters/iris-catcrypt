@@ -373,10 +373,11 @@ instance intoExcept0_persistently [BI PROP] (P Q : PROP)
 
 /-! ### ElimModal -/
 
+/- only for .out since `IntoExcept0` only works if `P'` is an output -/
 @[ipm_backtrack, rocq_alias elim_modal_timeless]
-instance (priority := default - 10) elimModal_timeless [BI PROP] p io
+instance (priority := default - 10) elimModal_timeless [BI PROP] p
     (P P' Q : PROP) [inst : IntoExcept0 P P'] [IsExcept0 Q] :
-    ElimModal True p io p P P' Q Q where
+    ElimModal True p .out p P P' Q Q where
   elim_modal _ := calc
     _ ⊢ ◇ □?p P' ∗ (□?p P' -∗ Q)    := sep_mono_left <|
         (intuitionisticallyIf_mono inst.into_except0).trans except0_intuitionisticallyIf
